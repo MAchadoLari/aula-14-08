@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Múltipla Escolha - Filmes</title>
+    <style>
+        /* Estilização geral com tons de azul escuro e verde claro */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa; /* Verde claro com toque azulado */
+            color: #1a3c5e; /* Azul escuro para texto */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #1a3c5e;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        #aluno-info {
+            background-color: #4a90e2; /* Azul médio */
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        #pergunta-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+        .alternativa {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #b2dfdb; /* Verde claro */
+            border: 2px solid #1a3c5e; /* Azul escuro */
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .alternativa:hover {
+            background-color: #4a90e2; /* Azul médio no hover */
+            color: white;
+        }
+        #enviar {
+            background-color: #1a3c5e; /* Azul escuro */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #enviar:hover {
+            background-color: #4a90e2; /* Azul médio no hover */
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            color: #1a3c5e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Exibição do nome e número de chamada -->
+    <div id="aluno-info">Larissa dos Santos Machado - Número 16</div>
+    <h1>Avaliação de Múltipla Escolha - Tema: Filmes</h1>
+    <div id="pergunta-container"></div>
+    <button id="enviar">Enviar Respostas</button>
+    <div id="resultado"></div>
+
+    <script>
+        // Array de perguntas com alternativas
+        const perguntas = [
+            {
+                enunciado: "Qual filme é conhecido por sua trilha sonora composta por John Williams e um enredo sobre um tubarão assassino?",
+                alternativas: [
+                    { texto: "Tubarão (1975)", correta: true },
+                    { texto: "Jurassic Park (1993)", correta: false },
+                    { texto: "E.T. - O Extraterrestre (1982)", correta: false },
+                    { texto: "Star Wars: Episódio IV (1977)", correta: false }
+                ]
+            },
+            {
+                enunciado: "Qual é o nome do diretor de 'O Poderoso Chefão' (1972)?",
+                alternativas: [
+                    { texto: "Martin Scorsese", correta: false },
+                    { texto: "Francis Ford Coppola", correta: true },
+                    { texto: "Quentin Tarantino", correta: false },
+                    { texto: "Steven Spielberg", correta: false }
+                ]
+            },
+            {
+                enunciado: "Qual filme animado da Pixar apresenta um peixe chamado Nemo?",
+                alternativas: [
+                    { texto: "Toy Story", correta: false },
+                    { texto: "Procurando Nemo (2003)", correta: true },
+                    { texto: "Monstros S.A.", correta: false },
+                    { texto: "Carros", correta: false }
+                ]
+            },
+            {
+                enunciado: "Em qual filme os personagens principais são um leão chamado Simba e seus amigos Timão e Pumba?",
+                alternativas: [
+                    { texto: "O Rei Leão (1994)", correta: true },
+                    { texto: "Aladdin", correta: false },
+                    { texto: "Mulan", correta: false },
+                    { texto: "A Pequena Sereia", correta: false }
+                ]
+            },
+            {
+                enunciado: "Qual filme de ficção científica dirigido por Ridley Scott apresenta a nave Nostromo?",
+                alternativas: [
+                    { texto: "Blade Runner", correta: false },
+                    { texto: "Alien, o Oitavo Passageiro (1979)", correta: true },
+                    { texto: "Matrix", correta: false },
+                    { texto: "2001: Uma Odisseia no Espaço", correta: false }
+                ]
+            }
+        ];
+
+        let perguntaAtual = 0;
+        let respostas = [];
+
+        // Função para mostrar a pergunta atual
+        function mostraPergunta() {
+            const container = document.getElementById('pergunta-container');
+            container.innerHTML = ''; // Limpa o container
+            const pergunta = perguntas[perguntaAtual];
+            
+            // Cria o elemento para o enunciado
+            const enunciado = document.createElement('h2');
+            enunciado.textContent = `Pergunta ${perguntaAtual + 1}: ${pergunta.enunciado}`;
+            container.appendChild(enunciado);
+            
+            // Chama a função para mostrar as alternativas
+            mostraAlternativas(pergunta.alternativas);
+        }
+
+        // Função para mostrar as alternativas como radio buttons
+        function mostraAlternativas(alternativas) {
+            const container = document.getElementById('pergunta-container');
+            alternativas.forEach((alternativa, index) => {
+                const div = document.createElement('div');
+                div.className = 'alternativa';
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'resposta';
+                input.value = index;
+                input.id = `alt-${index}`;
+                
+                const label = document.createElement('label');
+                label.htmlFor = `alt-${index}`;
+                label.textContent = alternativa.texto;
+                
+                div.appendChild(input);
+                div.appendChild(label);
+                container.appendChild(div);
+            });
+        }
+
+        // Função para avançar para a próxima pergunta ou finalizar
+        function proximaPergunta() {
+            const selecionada = document.querySelector('input[name="resposta"]:checked');
+            if (selecionada) {
+                respostas.push(parseInt(selecionada.value));
+                perguntaAtual++;
+                if (perguntaAtual < perguntas.length) {
+                    mostraPergunta();
+                } else {
+                    enviarAvaliacao();
+                }
+            } else {
+                alert('Por favor, selecione uma alternativa antes de prosseguir.');
+            }
+        }
+
+        // Função para calcular e exibir o resultado
+        function enviarAvaliacao() {
+            let pontuacao = 0;
+            perguntas.forEach((pergunta, index) => {
+                const respostaUsuario = respostas[index];
+                if (pergunta.alternativas[respostaUsuario].correta) {
+                    pontuacao++;
+                }
+            });
+            
+            const resultado = document.getElementById('resultado');
+            resultado.innerHTML = `Avaliação concluída, Larissa! Sua pontuação: ${pontuacao} de ${perguntas.length}. ${pontuacao === perguntas.length ? 'Parabéns, você acertou todas!' : 'Tente novamente para melhorar!'}`;
+            
+            // Esconde o botão de enviar e o container de perguntas
+            document.getElementById('enviar').style.display = 'none';
+            document.getElementById('pergunta-container').style.display = 'none';
+        }
+
+        // Inicializa a primeira pergunta
+        mostraPergunta();
+
+        // Adiciona evento ao botão de enviar
+        document.getElementById('enviar').addEventListener('click', proximaPergunta);
+    </script>
+</body>
+</html>
